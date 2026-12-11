@@ -8,14 +8,11 @@ if (length(args)==0) {
   stop("Provide a metric to extract TPM counts", call.=FALSE)
 }
 
-dir <- args[2]
-coverage_filtered_table <- args[3]
-full_table <- args[4]
-output_path <- args[5]
+coverage_filtered_table <- args[1]
+full_table <- args[2]
+output_path <- args[3]
 
 # ---- READ DATA ----
-setwd(dir)
-
 filt.events <- read_delim(coverage_filtered_table)  # events filtered with perl
 all.events <- read_delim(full_table)  # raw data
 

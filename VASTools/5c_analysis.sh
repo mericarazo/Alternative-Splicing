@@ -9,15 +9,14 @@
 # ---- INPUTS ----
 
 dir="TO BE COMPLETED" #dir where vast_out is located
-cd ${dir}
 
-input_table_filt="coverage_filtered_INCLUSION_LEVELS_FULL-hg38-6.tab"
-input_table_full="INCLUSION_LEVELS_FULL-hg38-6.tab"
-output_dir="TO BE COMPLETED"
-design_tab="design.tab"
+input_table_filt="{$dir}/vast_out/coverage_filtered_INCLUSION_LEVELS_FULL-hg38-6.tab"
+input_table_full="{$dir}/vast_out/INCLUSION_LEVELS_FULL-hg38-6.tab"
+design_tab="{$dir}/design.tab"
+output_dir="{$dir}/vast_out/analysis"
 
-group_A=mutant #contrast
-group_B=WT
+group_A=WT #control
+group_B=Mutant#contrast
 
 
 min_comparison_pct=50
@@ -33,7 +32,7 @@ module load Miniforge3
 conda activate /scratch/mcarazo/envs/AS-env
 
 # ---- RUN ----
-python ../AS_analysis.py $input_table_filt $input_table_full $design_tab $group_A $group_B $output_dir $min_comparison_pct $min_dpsi
+python AS_analysis.py $input_table_filt $input_table_full $design_tab $group_A $group_B $output_dir $min_comparison_pct $min_dpsi
 
 # ---- COMPRESS OUTPUT ----
 for tab in `ls "${output_dir}/${group_B}_vs_${group_A}_2/tables/"`; do

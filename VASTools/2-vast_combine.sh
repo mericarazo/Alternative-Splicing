@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
 
 #SBATCH --time=12:00:00
-#SBATCH --qos=regular
 #SBATCH --nodes=1
 #SBATCH --partition=biogipuzkoa-exclusive
 #SBATCH --account=biogipuzkoa-exclusive
 #SBATCH --mem=12G
-#SBATCH -c 5
+#SBATCH -c 4
 #SBATCH -o vast_combine_%A.out
 
 module load Miniforge3

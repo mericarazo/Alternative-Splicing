@@ -9,51 +9,49 @@
 dir="TO BE COMPLETED"
 cd ${dir}
 
-out=rmats_out_ASO1vsNT
-mkdir -p $out
-fastqs_dir=fastp_out/
+outname="TO BE COMPLETED" #example rmats_X_vs_Y
+mkdir -p $outname
 
 # ---- INPUTS ----
 design=design.tab
+group_A=Disease #contrast
+group_B=Control
 
 # ---- create the necessary files for running rMATS ----
-echo -n > $out/s.txt
+echo -n > $outname/s.txt
 
-group_A=ASO1 #contrast
-group_B=NT
-
-A=$(grep $group_A $design | awk '{print $1}')
+A=$(awk -v GroupName="$group_A" '$2 == GroupName {print $1}' "$design")
 
 for line in ${A[@]}; do
     #dev/null me recoge los mensajes de error de aquellas muestras que no encuentra
-    fR1=$(realpath $fastqs_dir/"$line"_trim_1.fq.gz 2>/dev/null)
+    fR1=$(realpath fastp_out/"$line"_trim_1.fq.gz 2>/dev/null)
     if [[ -f "$fR1" ]]; then
         fR2=$(echo $fR1 | sed 's/_1.fq.gz/_2.fq.gz/')
-        echo -n "$fR1:$fR2," >> $out/s.txt
+        echo -n "$fR1:$fR2," >> $outname/s.txt
     else
         echo "Sample $line not compared."
     fi
 done
 
-sed '$ s/.$//' $out/s.txt > $out/s1_${group_A}.txt
+sed '$ s/.$//' $outname/s.txt > $outname/s1_${group_A}.txt
 
-echo -n > $out/s.txt
+echo -n > $outname/s.txt
 
-B=$(grep $group_B $design | awk '{print $1}')
+B=$(awk -v GroupName="$group_B" '$2 == GroupName {print $1}' "$design")
 
 for line in ${B[@]}; do
-    fR1=$(realpath $fastqs_dir/"$line"_trim_1.fq.gz 2>/dev/null)
+    fR1=$(realpath fastp_out/"$line"_trim_1.fq.gz 2>/dev/null)
     if [[ -f "$fR1" ]]; then
         fR2=$(echo $fR1 | sed 's/_1.fq.gz/_2.fq.gz/')
-        echo -n "$fR1:$fR2," >> $out/s.txt
+        echo -n "$fR1:$fR2," >> $outname/s.txt
     else
         echo "Sample $line not compared."
     fi
 done
 
 
-sed '$ s/.$//' $out/s.txt > $out/s2_${group_B}.txt
+sed '$ s/.$//' $outname/s.txt > $outname/s2_${group_B}.txt
 
-rm $out/s.txt
+rm $outname/s.txt
 
 echo "Files created."

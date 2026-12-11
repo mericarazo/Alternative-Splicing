@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
+
 #SBATCH --time=12:00:00
-#SBATCH --qos=regular
 #SBATCH --nodes=1
 #SBATCH --partition=biogipuzkoa-exclusive
 #SBATCH --account=biogipuzkoa-exclusive
@@ -22,7 +22,7 @@ cd ${dir}
 # provided as --min_dPSI. In addition, it requires that the PSI  distribution of the two groups do not overlap. 
 # This can be modified with the --min_range option, to provide higher or lower stringency. 
 
-design=/scratch/mcarazo/ongoing/TDP43-Q331K-F210I_SC/design_F210I.tab
+design=design.tab
 
 group_A=Mutant #contrast
 group_B=WT

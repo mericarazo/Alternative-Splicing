@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
+
 #SBATCH --time=48:00:00
-#SBATCH --qos=regular
 #SBATCH --nodes=1
 #SBATCH --partition=biogipuzkoa-exclusive
 #SBATCH --account=biogipuzkoa-exclusive
@@ -20,7 +20,7 @@ outname="TO BE COMPLETED"
 # it provides functionality to test for differential AS based on replicates and read depth for each event, but will also give reasonable estimates 
 # if replicates are not available (Han, Braunschweig et al., 2017).
 
-design=/scratch/mcarazo/ongoing/TDP43-Q331K-F210I_SC/design_F210I.tab
+design=design.tab
 
 group_A=Mutant #contrast
 group_B=WT

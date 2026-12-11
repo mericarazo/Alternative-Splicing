@@ -13,7 +13,7 @@ conda activate /scratch/mcarazo/envs/rmats-turbo/conda_envs/rmats
 export LD_LIBRARY_PATH="$CONDA_PREFIX/lib:${LD_LIBRARY_PATH:-}"
 
 dir="TO BE COMPLETED"
-out="TO BE COMPLETED"
+outname="TO BE COMPLETED" #example rmats_X_vs_Y
 cd ${dir}
 
 # ---- INPUTS ----
@@ -30,7 +30,7 @@ length=150
 echo "$(date +"%T") - Starting contrast"
 
 # ---- create the output directories ----
-cd $out
+cd $outname
 mkdir -p output tmp
 
 # ---- run rmats ----

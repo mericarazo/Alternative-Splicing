@@ -6,17 +6,23 @@
 #SBATCH --output=orientation_%j.out
 
 # ---- INPUTS ----
+# ---- set the project directory, it should have a fastp_out dir ----
+dir="TO BE COMPLETED"
+cd ${dir} 
+
+sample1=fastp_out/fastq_trim_1.fq.gz
+sample2=fastp_out/fastq_trim_2.fq.gz
+
+samplename=$(basename $sample1 _trim_1.fq.gz)
+
 star_index=/data/mcarazo/indexes/h_index/index_h149
 gtf=/data/mcarazo/indexes/h_index/gencode.v48.primary_assembly.annotation.gtf
 bed=/data/mcarazo/indexes/h_index/gencode.v48.primary_assembly.annotation.bed
-sample1=/scratch/mcarazo/ongoing/Izaro/SPG7_offtargets/fastp_out/R1_1623_ASO1_trim_1.fq.gz
-sample2=/scratch/mcarazo/ongoing/Izaro/SPG7_offtargets/fastp_out/R1_1623_ASO1_trim_2.fq.gz
 
 # ---- set the environment ----
 module load Python
 conda activate /scratch/mcarazo/envs/STAR
 
-cd /scratch/mcarazo/ongoing/Izaro/SPG7_offtargets
 # ---- sample the sequences ----
 mkdir tmp
 mkdir out
@@ -46,7 +52,7 @@ conda activate /scratch/mcarazo/envs/rmats-turbo/conda_envs/rmats
 
 # get orientation based on STAR output
 #python /scratch/mcarazo/envs/rmats-turbo/conda_envs/rmats/bin/infer_experiment.py -i $(find out/*sortedByCoord.out.bam) -r $bed > orientation.txt
-infer_experiment.py -i $(find out/*sortedByCoord.out.bam) -r $bed > orientation_R1ASO1.txt
+infer_experiment.py -i $(find out/*sortedByCoord.out.bam) -r $bed > orientation_${samplename}.txt
 
 # clear temporal dirs
 rm -R tmp/
